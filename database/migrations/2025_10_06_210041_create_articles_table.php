@@ -13,7 +13,7 @@ return new class extends Migration
     {
         Schema::create('articles', function (Blueprint $table) {
             $table->id();
-            $table->string('tite');
+            $table->string('titre');
             $table->text('contenu');
             $table->enum('Statut',['Publiée','Brouillon','Archivée']);
             $table->timestamp('Date de création')->nullable();
