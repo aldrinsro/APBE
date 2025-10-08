@@ -11,15 +11,17 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::create('articles', function (Blueprint $table) {
-            $table->id();
-            $table->string('titre');
-            $table->text('contenu');
-            $table->enum('Statut',['Publiée','Brouillon','Archivée']);
-            $table->timestamp('Date de création')->nullable();
-            $table->timestamp('Date_publication')->nullable();
-            $table->timestamps();
-        });
+		Schema::create('articles', function (Blueprint $table) {
+			$table->id();
+			$table->foreignId('category_id')->nullable()->constrained('categories')->nullOnDelete();
+			$table->string('titre');
+			$table->text('contenu');
+			$table->enum('statut', ['publiee', 'brouillon', 'archivee'])->default('brouillon');
+			$table->timestamp('date_publication')->nullable();
+			$table->timestamps();
+			$table->softDeletes();
+			$table->index(['statut', 'date_publication']);
+		});
     }
 
     /**
@@ -27,6 +29,9 @@ return new class extends Migration
      */
     public function down(): void
     {
-        Schema::dropIfExists('articles');
+		Schema::table('articles', function (Blueprint $table) {
+			$table->dropIndex(['statut', 'date_publication']);
+		});
+		Schema::dropIfExists('articles');
     }
 };

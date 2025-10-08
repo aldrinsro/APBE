@@ -51,14 +51,22 @@ class ArticlesTable
                     ->label('Statut')
                     ->badge()
                     ->color(fn (string $state): string => match ($state) {
-                        'Publiée' => 'success',
-                        'Brouillon' => 'warning',
-                        'Archivée' => 'gray',
+                        'publiee' => 'success',
+                        'brouillon' => 'warning',
+                        'archivee' => 'gray',
+                        default => 'gray',
                     })
                     ->icon(fn (string $state): string => match ($state) {
-                        'Publiée' => 'heroicon-o-check-circle',
-                        'Brouillon' => 'heroicon-o-pencil',
-                        'Archivée' => 'heroicon-o-archive-box',
+                        'publiee' => 'heroicon-o-check-circle',
+                        'brouillon' => 'heroicon-o-pencil',
+                        'archivee' => 'heroicon-o-archive-box',
+                        default => 'heroicon-o-question-mark-circle',
+                    })
+                    ->formatStateUsing(fn (string $state) => match ($state) {
+                        'publiee' => 'Publiée',
+                        'brouillon' => 'Brouillon',
+                        'archivee' => 'Archivée',
+                        default => $state,
                     }),
 
                 TextColumn::make('created_at')
@@ -83,12 +91,30 @@ class ArticlesTable
                 SelectFilter::make('statut')
                     ->label('Statut')
                     ->options([
-                        'Publiée' => 'Publiée',
-                        'Brouillon' => 'Brouillon',
-                        'Archivée' => 'Archivée',
+                        'publiee' => 'Publiée',
+                        'brouillon' => 'Brouillon',
+                        'archivee' => 'Archivée',
                     ])
                     ->multiple()
                     ->preload(),
+
+                Filter::make('date_publication')
+                    ->label('Date de publication')
+                    ->form([
+                        \Filament\Forms\Components\DatePicker::make('published_from')->label('Du'),
+                        \Filament\Forms\Components\DatePicker::make('published_until')->label('Au'),
+                    ])
+                    ->query(function (Builder $query, array $data): Builder {
+                        return $query
+                            ->when(
+                                $data['published_from'],
+                                fn (Builder $query, $date): Builder => $query->whereDate('date_publication', '>=', $date),
+                            )
+                            ->when(
+                                $data['published_until'],
+                                fn (Builder $query, $date): Builder => $query->whereDate('date_publication', '<=', $date),
+                            );
+                    }),
 
                 Filter::make('created_at')
                     ->label('Date de création')
@@ -114,31 +140,19 @@ class ArticlesTable
                 ViewAction::make()
                     ->label('Voir')
                     ->icon('heroicon-o-eye'),
-                    
+
                 EditAction::make()
                     ->label('Modifier')
                     ->icon('heroicon-o-pencil'),
                 DeleteAction::make()
                     ->label('Supprimer')
                     ->icon('heroicon-o-trash')
-                
+
 
             ])
-            ->toolbarActions([
-                BulkActionGroup::make([
-                    DeleteBulkAction::make()
-                        ->label('Supprimer la sélection'),
-                        
-                    Action::make('publish')
-                        ->label('Publier')
-                        ->icon('heroicon-o-check-circle')
-                        ->action(fn ($records) => $records->each->update(['statut' => 'Publiée'])),
-                        
-                    Action::make('draft')
-                        ->label('Mettre en brouillon')
-                        ->icon('heroicon-o-pencil')
-                        ->action(fn ($records) => $records->each->update(['statut' => 'Brouillon'])),
-                ]),
+            ->bulkActions([
+                DeleteBulkAction::make()
+                    ->label('Supprimer la sélection'),
             ])
             ->emptyStateHeading('Aucun article')
             ->emptyStateDescription('Créez votre premier article pour commencer.')
@@ -151,7 +165,7 @@ class ArticlesTable
                     ->button(),
             ])
             ->deferLoading()
-            ->paginated([10, 25, 50, 100])
+            ->paginated([5,10, 25, 50, 100])
             ->defaultPaginationPageOption(10);
     }
 }

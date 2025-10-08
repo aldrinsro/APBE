@@ -15,12 +15,11 @@ class Article extends Model
         'titre',
         'contenu',
         'statut',
-        'date_creation',
         'date_publication',
+        'category_id',
     ];
 
     protected $casts = [
-        'date_creation' => 'datetime',
         'date_publication' => 'datetime',
     ];
 
@@ -32,11 +31,27 @@ class Article extends Model
         return $this->hasMany(Media::class);
     }
 
+    public function category()
+    {
+        return $this->belongsTo(Category::class);
+    }
+
+    public function tags()
+    {
+        return $this->belongsToMany(Tag::class);
+    }
+
     /**
      * 🔗 Média principal de l’article
      */
     public function mediaPrincipal()
     {
         return $this->hasOne(Media::class)->where('est_principal', true);
+    }
+
+    public function getCoverUrlAttribute(): ?string
+    {
+        $media = $this->medias?->where('type_media', 'image')->first();
+        return $media?->url;
     }
 }

@@ -11,22 +11,26 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::create('_media', function (Blueprint $table) {
+		Schema::create('media', function (Blueprint $table) {
             $table->id();
-            $table->foreignId('article_id')->constrained()->onDelete('cascade');
+			$table->foreignId('article_id')->constrained()->onDelete('cascade');
             $table->string('nom');
-            $table->enum('type_media', ['video', 'gif', 'image']); ;
-            $table->integer('taille');
+			$table->enum('type_media', ['video', 'gif', 'image']);
+			$table->unsignedBigInteger('taille');
             $table->string('chemin');
             $table->timestamps();
+			$table->index('article_id');
         });
     }
 
     /**
      * Reverse the migrations.
      */
-    public function down(): void
-    {
-        Schema::dropIfExists('_media');
-    }
+	public function down(): void
+	{
+		Schema::table('media', function (Blueprint $table) {
+			$table->dropIndex(['article_id']);
+		});
+		Schema::dropIfExists('media');
+	}
 };
