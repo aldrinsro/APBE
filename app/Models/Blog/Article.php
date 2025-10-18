@@ -14,6 +14,7 @@ class Article extends Model
     protected $fillable = [
         'titre',
         'contenu',
+        'media',
         'statut',
         'date_publication',
         'category_id',
@@ -22,14 +23,6 @@ class Article extends Model
     protected $casts = [
         'date_publication' => 'datetime',
     ];
-
-    /**
-     * 🔗 Relation avec les médias associés à l’article
-     */
-    public function medias()
-    {
-        return $this->hasMany(Media::class);
-    }
 
     public function category()
     {
@@ -42,16 +35,62 @@ class Article extends Model
     }
 
     /**
-     * 🔗 Média principal de l’article
+     * 🔗 URL publique du média de l'article
      */
-    public function mediaPrincipal()
+    public function getMediaUrlAttribute(): ?string
     {
-        return $this->hasOne(Media::class)->where('est_principal', true);
+        if (!$this->media) {
+            return null;
+        }
+
+        return \Illuminate\Support\Facades\Storage::url($this->media);
     }
 
-    public function getCoverUrlAttribute(): ?string
+    /**
+     * 🔗 Vérifie si l'article a un média
+     */
+    public function hasMedia(): bool
     {
-        $media = $this->medias?->where('type_media', 'image')->first();
-        return $media?->url;
+        return !empty($this->media);
     }
+
+    /**
+     * 🔗 Type de média basé sur l'extension
+     */
+    public function getMediaTypeAttribute(): ?string
+    {
+        if (!$this->media) {
+            return null;
+        }
+
+        $extension = strtolower(pathinfo($this->media, PATHINFO_EXTENSION));
+
+        $imageExtensions = ['jpg', 'jpeg', 'png', 'gif', 'webp', 'bmp', 'svg'];
+        $videoExtensions = ['mp4', 'webm', 'ogg', 'ogv', 'mov', 'm4v', 'avi'];
+
+        if (in_array($extension, $imageExtensions)) {
+            return 'image';
+        } elseif (in_array($extension, $videoExtensions)) {
+            return 'video';
+        }
+
+        return 'unknown';
+    }
+
+    /**
+     * 🔗 Vérifie si le média est une image
+     */
+    public function isImage(): bool
+    {
+        return $this->media_type === 'image';
+    }
+
+    /**
+     * 🔗 Vérifie si le média est une vidéo
+     */
+    public function isVideo(): bool
+    {
+        return $this->media_type === 'video';
+    }
+
 }

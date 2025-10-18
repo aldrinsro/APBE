@@ -27,16 +27,15 @@ class ArticlesTable
     {
         return $table
             ->columns([
-                ImageColumn::make('medias.chemin')
-                    ->label('')
-                    ->size(40)
-                    ->circular()
+                ImageColumn::make('media')
+                    ->label('Média')
+                    ->grow(true)
                     ->getStateUsing(function ($record) {
-                        // Récupère le premier média de type image
-                        $media = $record->medias->where('type_media', 'image')->first();
-                        return $media ? $media->chemin : null;
-                    })
-                    ->defaultImageUrl(url('/images/default-article.png')),
+                        if ($record->hasMedia() && $record->isImage()) {
+                            return $record->media_url;
+                        }
+                        return null;
+                    }),
 
                 TextColumn::make('titre')
                     ->label('Titre')
@@ -80,12 +79,6 @@ class ArticlesTable
                     ->dateTime('d/m/Y H:i')
                     ->sortable()
                     ->toggleable(isToggledHiddenByDefault: true),
-
-                TextColumn::make('medias_count')
-                    ->label('Médias')
-                    ->counts('medias')
-                    ->badge()
-                    ->color('info'),
             ])
             ->filters([
                 SelectFilter::make('statut')

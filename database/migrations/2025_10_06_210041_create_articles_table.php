@@ -16,6 +16,7 @@ return new class extends Migration
 			$table->foreignId('category_id')->nullable()->constrained('categories')->nullOnDelete();
 			$table->string('titre');
 			$table->text('contenu');
+			$table->string('media')->nullable(); // Chemin vers le fichier média (image ou vidéo)
 			$table->enum('statut', ['publiee', 'brouillon', 'archivee'])->default('brouillon');
 			$table->timestamp('date_publication')->nullable();
 			$table->timestamps();
