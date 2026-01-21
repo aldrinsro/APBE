@@ -24,6 +24,11 @@ class Article extends Model
         'date_publication' => 'datetime',
     ];
 
+    protected $appends = [
+        'media_url',
+        'media_type',
+    ];
+
     public function category()
     {
         return $this->belongsTo(Category::class);

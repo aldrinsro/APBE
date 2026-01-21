@@ -1,3 +1,5 @@
+import { Config, RouteParam, RouteParamsWithQueryOverload } from 'ziggy-js';
+
 export interface Auth {
     user: User;
 }
@@ -18,4 +20,13 @@ export interface User {
     created_at: string;
     updated_at: string;
     [key: string]: unknown; // This allows for additional properties...
+}
+
+declare global {
+    var route: (
+        name?: string,
+        params?: RouteParamsWithQueryOverload | RouteParam,
+        absolute?: boolean,
+        config?: Config,
+    ) => string;
 }

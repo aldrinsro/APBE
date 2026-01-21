@@ -29,13 +29,10 @@ class ArticlesTable
             ->columns([
                 ImageColumn::make('media')
                     ->label('Média')
-                    ->grow(true)
-                    ->getStateUsing(function ($record) {
-                        if ($record->hasMedia() && $record->isImage()) {
-                            return $record->media_url;
-                        }
-                        return null;
-                    }),
+                    ->disk('public')
+                    ->circular()
+                    ->defaultImageUrl(url('images/placeholder.webp'))
+                    ->visibility('public'),
 
                 TextColumn::make('titre')
                     ->label('Titre')

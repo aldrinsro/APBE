@@ -5,8 +5,9 @@ namespace App\Filament\Resources\Articles\Schemas;
 use Filament\Schemas\Schema;
 use Filament\Infolists\Components\TextEntry;
 use Filament\Infolists\Components\ImageEntry;
-use Filament\Infolists\Components\ViewEntry;
-use Filament\Infolists\Components\RepeatableEntry;
+use Filament\Schemas\Components\Section;
+use Filament\Schemas\Components\Group;
+use Filament\Schemas\Components\Grid;
 
 class ArticleInfolist
 {
@@ -14,88 +15,88 @@ class ArticleInfolist
     {
         return $schema
             ->components([
-                TextEntry::make('titre')
-                    ->label('Titre : ')
-                    ->weight('bold')
-                    ->size('lg'),
+                Section::make()
+                    ->schema([
+                        Grid::make(3) // Utilisation d'une grille de 3 colonnes pour remplacer le Split
+                            ->schema([
+                                Group::make([
+                                    TextEntry::make('titre')
+                                        ->hiddenLabel()
+                                        ->weight('bold')
+                                        ->size('lg')
+                                        ->extraAttributes(['class' => 'mb-4']),
 
-                ImageEntry::make('media')
-                    ->label('Média de l\'article')
-                    ->getStateUsing(function ($record) {
-                        if (!$record->hasMedia()) {
-                            return null;
-                        }
+                                    ImageEntry::make('media')
+                                        ->hiddenLabel()
+                                        ->disk('public')
+                                        ->height(400)
+                                        ->width('100%')
+                                        ->extraImgAttributes([
+                                            'class' => 'rounded-xl shadow-sm object-contain w-full max-h-[500px] bg-gray-50',
+                                        ])
+                                        ->visible(fn ($record) => $record->hasMedia() && $record->isImage()),
 
-                        // Pour les images, retourner le chemin direct
-                        if ($record->isImage()) {
-                            return $record->media;
-                        }
+                                    TextEntry::make('video_media')
+                                        ->hiddenLabel()
+                                        ->formatStateUsing(function ($record) {
+                                            if (!$record->hasMedia() || !$record->isVideo()) {
+                                                return null;
+                                            }
 
-                        // Pour les vidéos, ne pas afficher dans ImageEntry
-                        return null;
-                    })
-                    ->height(300)
-                    ->width(400)
-                    ->visible(fn ($record) => $record->hasMedia() && $record->isImage()),
+                                            $url = $record->media_url;
+                                            $extension = strtolower(pathinfo($record->media, PATHINFO_EXTENSION));
+                                            $videoMimes = ['mp4' => 'video/mp4', 'webm' => 'video/webm', 'ogg' => 'video/ogg', 'ogv' => 'video/ogg', 'mov' => 'video/quicktime', 'm4v' => 'video/x-m4v'];
+                                            $mime = $videoMimes[$extension] ?? 'video/mp4';
 
-                TextEntry::make('video_media')
-                    ->label('Vidéo de l\'article')
-                    ->formatStateUsing(function ($record) {
-                        if (!$record->hasMedia() || !$record->isVideo()) {
-                            return null;
-                        }
+                                            return '<video controls class="w-full max-w-4xl h-auto rounded-xl shadow-lg">' .
+                                                   '<source src="' . e($url) . '" type="' . e($mime) . '">' .
+                                                   'Votre navigateur ne supporte pas la lecture vidéo.' .
+                                                   '</video>';
+                                        })
+                                        ->html()
+                                        ->visible(fn ($record) => $record->hasMedia() && $record->isVideo()),
+                                ])->columnSpan(2), // 2 colonnes pour le contenu principal
 
-                        $url = $record->media_url;
-                        if (!$url) {
-                            return '<p class="text-red-500 italic">Fichier vidéo non trouvé</p>';
-                        }
+                                Group::make([
+                                    Grid::make(1)
+                                        ->schema([
+                                            TextEntry::make('statut')
+                                                ->label('Statut')
+                                                ->badge()
+                                                ->color(fn (string $state): string => match ($state) {
+                                                    'publiee' => 'success',
+                                                    'brouillon' => 'warning',
+                                                    'archivee' => 'gray',
+                                                    default => 'gray',
+                                                }),
 
-                        $extension = strtolower(pathinfo($record->media, PATHINFO_EXTENSION));
-                        $videoMimes = [
-                            'mp4' => 'video/mp4',
-                            'webm' => 'video/webm',
-                            'ogg' => 'video/ogg',
-                            'ogv' => 'video/ogg',
-                            'mov' => 'video/quicktime',
-                            'm4v' => 'video/x-m4v',
-                        ];
-                        $mime = $videoMimes[$extension] ?? 'video/mp4';
+                                            TextEntry::make('category.nom')
+                                                ->label('Catégorie')
+                                                ->icon('heroicon-o-tag')
+                                                ->placeholder('—'),
 
-                        return '<video controls class="w-full max-w-md h-64 rounded shadow-lg">' .
-                               '<source src="' . e($url) . '" type="' . e($mime) . '">' .
-                               'Votre navigateur ne supporte pas la lecture vidéo.' .
-                               '</video>';
-                    })
-                    ->html()
-                    ->visible(fn ($record) => $record->hasMedia() && $record->isVideo()),
+                                            TextEntry::make('tags')
+                                                ->label('Tags')
+                                                ->icon('heroicon-o-hashtag')
+                                                ->getStateUsing(fn ($record) => ($record->tags?->pluck('nom')->implode(', ')) ?: '—'),
 
-                TextEntry::make('statut')
-                    ->label('Statut')
-                    ->formatStateUsing(fn ($state) => match ($state) {
-                        'publiee' => 'Publiée',
-                        'brouillon' => 'Brouillon',
-                        'archivee' => 'Archivée',
-                        default => (string) $state,
-                    }),
+                                            TextEntry::make('date_publication')
+                                                ->label('Publication')
+                                                ->icon('heroicon-o-calendar')
+                                                ->dateTime('d/m/Y H:i')
+                                                ->visible(fn ($record) => $record->statut === 'publiee'),
+                                        ]),
+                                ])->columnSpan(1), // 1 colonne pour les métadonnées
+                            ]),
+                    ]),
 
-                TextEntry::make('category.nom')
-                    ->label('Catégorie')
-                    ->placeholder('—'),
-
-                TextEntry::make('tags')
-                    ->label('Tags')
-                    ->getStateUsing(fn ($record) => ($record->tags?->pluck('nom')->implode(', ')) ?: '—'),
-
-                TextEntry::make('date_publication')
-                    ->label('Publié le')
-                    ->dateTime('d/m/Y H:i')
-                    ->visible(fn ($record) => $record->statut === 'publiee'),
-
-                TextEntry::make('contenu')
-                    ->label('Contenu')
-                    ->markdown()
-                    ->columnSpanFull(),
-
+                Section::make('Contenu de l\'article')
+                    ->collapsible()
+                    ->schema([
+                        TextEntry::make('contenu')
+                            ->hiddenLabel()
+                            ->markdown(),
+                    ]),
             ]);
     }
 }
