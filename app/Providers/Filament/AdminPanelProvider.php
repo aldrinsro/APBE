@@ -29,7 +29,19 @@ class AdminPanelProvider extends PanelProvider
             ->path('admin')
             ->login()
             ->colors([
-                'primary' => Color::Amber,
+                'primary' => [
+                    50 => '#e6f0f7',
+                    100 => '#ccdeef',
+                    200 => '#99bddf',
+                    300 => '#669ccf',
+                    400 => '#337bbf',
+                    500 => '#052438', // Couleur Navy APBE
+                    600 => '#041d2d',
+                    700 => '#031622',
+                    800 => '#020f17',
+                    900 => '#01080b',
+                    950 => '#000406',
+                ],
             ])
             ->discoverResources(in: app_path('Filament/Resources'), for: 'App\Filament\Resources')
             ->discoverPages(in: app_path('Filament/Pages'), for: 'App\Filament\Pages')
