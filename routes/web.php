@@ -23,3 +23,11 @@ Route::get('/articles', [BlogController::class, 'index'])->name('blog.index');
 Route::get('/articles/{article}', [BlogController::class, 'show'])->name('blog.show');
 
 Route::get('/evenements', [EventController::class, 'index'])->name('events.index');
+
+Route::get('/about', function () {
+    return Inertia::render('About');
+})->name('about');
+
+Route::get('/contact', function () {
+    return Inertia::render('Contact');
+})->name('contact');
