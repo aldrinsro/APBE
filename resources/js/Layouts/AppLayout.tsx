@@ -1,7 +1,7 @@
 import { ReactNode } from 'react';
-import Navbar from '../Components/Navbar';
+import Navbar from '@/Components/Navbar/Navbar';
 import { Head } from '@inertiajs/react';
-import Footer from '../Components/Footer/Footer';
+import Footer from '@/Components/Footer/Footer';
 
 interface Props {
     children: ReactNode;

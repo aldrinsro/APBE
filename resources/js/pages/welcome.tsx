@@ -4,7 +4,7 @@ import Features from '../Components/Home/Features';
 import UpcomingEvents from '../Components/Home/UpcomingEvents';
 import RecentArticles from '../Components/Home/RecentArticles';
 import TestimonialsPartners from '../Components/Home/TestimonialsPartners';
-import Newsletter from '../Components/Home/Newsletter';
+
 
 interface Article {
     id: number;
@@ -41,9 +41,6 @@ export default function Welcome({ recentArticles = [] }: Props) {
 
             {/* Testimonials & Partners Section */}
             <TestimonialsPartners />
-
-            {/* Newsletter Subscription Section */}
-            <Newsletter />
         </AppLayout>
     );
 }

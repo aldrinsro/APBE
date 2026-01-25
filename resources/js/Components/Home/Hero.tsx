@@ -24,7 +24,7 @@ export default function Hero() {
     }, []);
 
     return (
-        <section className="relative h-[90vh] min-h-[775px] flex items-center justify-center overflow-hidden bg-primary rounded-[3rem] mx-4 mt-4 shadow-2xl pb-20">
+        <section className="relative h-[90vh] min-h-[600px] md:min-h-[775px] flex items-center justify-center overflow-hidden bg-primary rounded-[2rem] md:rounded-[3rem] mx-2 md:mx-4 mt-4 shadow-2xl pb-12 md:pb-20">
             {/* Carousel Background with Overlay */}
             <div className="absolute inset-0 z-0">
                 <div className="absolute inset-0 bg-gradient-to-b from-primary/80 via-primary/60 to-primary z-10" />
@@ -61,16 +61,16 @@ export default function Hero() {
                     Rejoignez une communauté de réseautage et de partage.
                 </p>
 
-                <div className="flex flex-col sm:flex-row items-center justify-center gap-6 pt-4">
+                <div className="flex flex-col sm:flex-row items-center justify-center gap-4 md:gap-6 pt-4 w-full md:w-auto px-4 md:px-0">
                     <Link
                         href={route('events.index')}
-                        className="w-full sm:w-auto bg-secondary text-primary px-10 py-5 rounded-2xl font-bold text-lg hover:bg-white transition-all duration-300 transform hover:-translate-y-1 shadow-xl shadow-black/20"
+                        className="w-full sm:w-auto bg-secondary text-primary px-6 py-4 md:px-10 md:py-5 rounded-xl md:rounded-2xl font-bold text-base md:text-lg hover:bg-white transition-all duration-300 transform hover:-translate-y-1 shadow-xl shadow-black/20"
                     >
                         Voir les événements
                     </Link>
                     <Link
                         href={route('blog.index')}
-                        className="w-full sm:w-auto bg-transparent border-2 border-white/30 text-white px-10 py-5 rounded-2xl font-bold text-lg hover:bg-white/10 backdrop-blur-sm transition-all duration-300"
+                        className="w-full sm:w-auto bg-transparent border-2 border-white/30 text-white px-6 py-4 md:px-10 md:py-5 rounded-xl md:rounded-2xl font-bold text-base md:text-lg hover:bg-white/10 backdrop-blur-sm transition-all duration-300"
                     >
                         Lire les articles
                         <span className="ml-2 inline-block">→</span>

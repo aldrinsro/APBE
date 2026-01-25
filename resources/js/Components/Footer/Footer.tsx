@@ -11,8 +11,10 @@ export default function Footer() {
         { text: 'Événements', href: route('events.index') },
         //@ts-ignore
         { text: 'Articles / Blog', href: route('blog.index') },
-        { text: 'À propos', href: '#' },
-        { text: 'Contact', href: '#' },
+        //@ts-ignore
+        { text: 'À propos', href: route('about') },
+        //@ts-ignore
+        { text: 'Contact', href: route('contact') },
     ];
 
     const legalLinks = [
@@ -24,7 +26,7 @@ export default function Footer() {
 
     return (
         <footer className="bg-gradient-to-b from-primary to-gray-900 text-white pt-20 pb-8 mt-20">
-            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div className="w-full px-6 md:px-12 lg:px-24">
                 {/* Main Footer Content */}
                 <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-12 mb-16">
                     {/* Column 1: About & Social */}
