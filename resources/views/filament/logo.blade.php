@@ -1,0 +1,6 @@
+<div class="flex items-center gap-x-3">
+    <img src="{{ asset('images/logo.png') }}" alt="APBE Logo" class="h-20 w-auto object-contain">
+    <span class="text-xl font-bold tracking-tight text-gray-950 dark:text-white">
+        APBE
+    </span>
+</div>

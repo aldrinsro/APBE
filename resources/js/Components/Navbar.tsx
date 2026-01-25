@@ -19,9 +19,11 @@ export default function Navbar() {
                     {/* Logo */}
                     <div className="flex-shrink-0 flex items-center">
                         <Link href={route('home')} className="flex items-center space-x-2">
-                            <div className="w-10 h-10 bg-primary rounded-xl flex items-center justify-center shadow-lg shadow-primary/20">
-                                <span className="text-secondary text-xl font-bold">A</span>
-                            </div>
+                            <img
+                                src="/images/logo.png"
+                                alt="Logo APBE"
+                                className="h-20 w-auto object-contain"
+                            />
                             <span className="text-2xl font-bold text-primary tracking-tight">APBE</span>
                         </Link>
                     </div>
@@ -39,10 +41,10 @@ export default function Navbar() {
                             </Link>
                         ))}
                         <Link
-                            href="#"
-                            className="bg-primary text-white px-6 py-2.5 rounded-full font-semibold hover:bg-opacity-90 transform hover:scale-105 transition-all duration-200 shadow-md shadow-primary/10"
+                            href={route('events.index')}
+                            className="hidden md:inline-flex items-center justify-center px-6 py-2.5 border border-transparent text-sm font-bold rounded-full text-primary bg-secondary hover:bg-white hover:text-primary transition-all duration-300 shadow-lg shadow-black/20 hover:shadow-xl hover:-translate-y-0.5"
                         >
-                            Faire un don
+                            Participer
                         </Link>
                     </div>
 
@@ -79,10 +81,10 @@ export default function Navbar() {
                     ))}
                     <div className="pt-4">
                         <Link
-                            href="#"
-                            className="block w-full text-center bg-primary text-white px-6 py-4 rounded-xl font-bold shadow-lg shadow-primary/20"
+                            href={route('events.index')}
+                            className="block w-full text-center bg-secondary text-primary px-6 py-4 rounded-xl font-bold shadow-lg shadow-black/10"
                         >
-                            Faire un don
+                            Participer
                         </Link>
                     </div>
                 </div>

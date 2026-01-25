@@ -31,26 +31,26 @@ export default function Hero() {
                 </div>
 
                 <h1 className="text-5xl md:text-7xl lg:text-8xl font-black text-white leading-tight">
-                    Ensemble, créons un <span className="text-secondary italic">impact</span> durable
+                    Connectez, apprenez et <span className="text-secondary italic">partagez</span> vos projets professionnels
                 </h1>
 
                 <p className="text-xl text-gray-300 max-w-2xl mx-auto leading-relaxed">
-                    APBE transforme les vies à travers l'éducation, la santé et le développement communautaire. Votre engagement est le moteur de notre changement.
+                    Découvrez les prochains événements et lisez nos articles exclusifs sur l'innovation et le management. Rejoignez une communauté de professionnels visionnaires.
                 </p>
 
                 <div className="flex flex-col sm:flex-row items-center justify-center gap-6 pt-4">
                     <Link
-                        href="#"
-                        className="w-full sm:w-auto bg-white text-primary px-10 py-5 rounded-2xl font-bold text-lg hover:bg-secondary transition-all duration-300 transform hover:-translate-y-1 shadow-xl shadow-black/20"
+                        href={route('events.index')}
+                        className="w-full sm:w-auto bg-secondary text-primary px-10 py-5 rounded-2xl font-bold text-lg hover:bg-white transition-all duration-300 transform hover:-translate-y-1 shadow-xl shadow-black/20"
                     >
-                        Devenir Membre
+                        Voir les événements
                     </Link>
                     <Link
-                        href="#"
+                        href={route('blog.index')}
                         className="w-full sm:w-auto bg-transparent border-2 border-white/30 text-white px-10 py-5 rounded-2xl font-bold text-lg hover:bg-white/10 backdrop-blur-sm transition-all duration-300"
                     >
-                        Voir la vidéo
-                        <span className="ml-2 inline-block">▶</span>
+                        Lire les articles
+                        <span className="ml-2 inline-block">→</span>
                     </Link>
                 </div>
             </div>

@@ -2,11 +2,21 @@
 
 use App\Http\Controllers\BlogController;
 use App\Http\Controllers\EventController;
+use App\Models\Blog\Article;
 use Illuminate\Support\Facades\Route;
 use Inertia\Inertia;
 
 Route::get('/', function () {
-    return Inertia::render('welcome');
+    // Récupérer les 6 derniers articles publiés avec leur catégorie
+    $recentArticles = Article::with('category')
+        ->where('statut', 'publiee')
+        ->orderBy('date_publication', 'desc')
+        ->limit(6)
+        ->get();
+
+    return Inertia::render('welcome', [
+        'recentArticles' => $recentArticles
+    ]);
 })->name('home');
 
 Route::get('/articles', [BlogController::class, 'index'])->name('blog.index');

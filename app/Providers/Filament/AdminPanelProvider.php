@@ -28,6 +28,8 @@ class AdminPanelProvider extends PanelProvider
             ->id('admin')
             ->path('admin')
             ->login()
+            ->brandLogo(fn () => view('filament.logo'))
+            ->brandLogoHeight('3rem')
             ->colors([
                 'primary' => [
                     50 => '#e6f0f7',

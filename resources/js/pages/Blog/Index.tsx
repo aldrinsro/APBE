@@ -31,7 +31,7 @@ export default function Index({ articles }: Props) {
                     {/* Header with Blue Underline */}
                     <div className="text-center mb-20">
                         <h1 className="text-4xl md:text-6xl font-extrabold text-primary mb-6">
-                            Our Latest Blogs
+                            Nos derniers articles
                         </h1>
                         <div className="w-24 h-1.5 bg-primary mx-auto rounded-full"></div>
                     </div>

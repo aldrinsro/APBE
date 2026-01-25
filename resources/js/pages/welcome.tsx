@@ -1,40 +1,49 @@
 import AppLayout from '../Layouts/AppLayout';
 import Hero from '../Components/Home/Hero';
 import Features from '../Components/Home/Features';
-import VideoPresentation from '../Components/Home/VideoPresentation';
+import UpcomingEvents from '../Components/Home/UpcomingEvents';
+import RecentArticles from '../Components/Home/RecentArticles';
+import TestimonialsPartners from '../Components/Home/TestimonialsPartners';
+import Newsletter from '../Components/Home/Newsletter';
 
-export default function Welcome() {
+interface Article {
+    id: number;
+    titre: string;
+    contenu: string;
+    media: string;
+    media_url: string;
+    media_type: string;
+    date_publication: string;
+    category?: {
+        id: number;
+        nom: string;
+    };
+}
+
+interface Props {
+    recentArticles: Article[];
+}
+
+export default function Welcome({ recentArticles = [] }: Props) {
     return (
-        <AppLayout title="Bienvenue chez APBE">
-            {/* Immersive Hero Section */}
+        <AppLayout title="APBE - Plateforme Professionnelle d'Événements & Publications">
+            {/* Hero Section - Professional Events & Networking */}
             <Hero />
 
-            {/* Video Presentation Section */}
-            <VideoPresentation />
+            {/* Upcoming Events Section */}
+            <UpcomingEvents />
 
-            {/* Core Mission Features */}
+            {/* Recent Articles Section */}
+            <RecentArticles articles={recentArticles} />
+
+            {/* About & Values Section */}
             <Features />
 
-            {/* Call to Action Section */}
-            <section className="py-32 mb-10">
-                <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center bg-primary rounded-[3rem] py-20 relative overflow-hidden shadow-2xl shadow-primary/30">
-                    <div className="absolute top-0 right-0 -translate-y-12 translate-x-12 w-64 h-64 bg-secondary opacity-10 rounded-full blur-3xl" />
-                    <div className="relative z-10">
-                        <h2 className="text-4xl md:text-5xl font-black text-white mb-8">Prêt à faire la différence ?</h2>
-                        <p className="text-xl text-gray-300 mb-12 max-w-2xl mx-auto">
-                            Chaque don, chaque adhésion et chaque partage compte dans notre lutte pour une communauté meilleure.
-                        </p>
-                        <div className="flex flex-col sm:flex-row gap-4 justify-center">
-                            <button className="bg-secondary text-primary px-10 py-4 rounded-2xl font-black text-lg hover:opacity-90 transition-opacity shadow-xl shadow-black/20">
-                                Faire un don maintenant
-                            </button>
-                            <button className="bg-white/10 backdrop-blur-md border border-white/20 text-white px-10 py-4 rounded-2xl font-black text-lg hover:bg-white/20 transition-all">
-                                Nous contacter
-                            </button>
-                        </div>
-                    </div>
-                </div>
-            </section>
+            {/* Testimonials & Partners Section */}
+            <TestimonialsPartners />
+
+            {/* Newsletter Subscription Section */}
+            <Newsletter />
         </AppLayout>
     );
 }
