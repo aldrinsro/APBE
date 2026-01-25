@@ -1,21 +1,43 @@
 import { Link } from '@inertiajs/react';
+import { useState, useEffect } from 'react';
 
 export default function Hero() {
+    const images = [
+        "/images/carrousels/20250426121428_IMG_5687.JPG",
+        "/images/carrousels/20250426133851_IMG_0072.JPG",
+        "/images/carrousels/20250426135112_IMG_0094.JPG",
+        "/images/carrousels/20250426142417_IMG_0144.JPG",
+        "/images/carrousels/20250426181045_IMG_0292.JPG",
+        "/images/carrousels/20250426181557_IMG_0304.JPG",
+        "/images/carrousels/20250426214339_IMG_0580.JPG",
+        "/images/carrousels/IMG_8376.JPG"
+    ];
+
+    const [currentImageIndex, setCurrentImageIndex] = useState(0);
+
+    useEffect(() => {
+        const interval = setInterval(() => {
+            setCurrentImageIndex((prevIndex) => (prevIndex + 1) % images.length);
+        }, 5000); // Change every 5 seconds
+
+        return () => clearInterval(interval);
+    }, []);
+
     return (
-        <section className="relative h-[90vh] min-h-[700px] flex items-center justify-center overflow-hidden bg-primary rounded-[3rem] mx-4 mt-4 shadow-2xl">
-            {/* Video/Image Background with Overlay */}
+        <section className="relative h-[90vh] min-h-[775px] flex items-center justify-center overflow-hidden bg-primary rounded-[3rem] mx-4 mt-4 shadow-2xl pb-20">
+            {/* Carousel Background with Overlay */}
             <div className="absolute inset-0 z-0">
                 <div className="absolute inset-0 bg-gradient-to-b from-primary/80 via-primary/60 to-primary z-10" />
-                <img
-                    src="https://images.unsplash.com/photo-1511632765486-a01980e01a18?auto=format&fit=crop&q=80&w=1920"
-                    className="w-full h-full object-cover opacity-60"
-                    alt="APBE Community"
-                />
 
-                {/* Optional: Add a real video tag here if you have a local video */}
-                {/* <video autoPlay muted loop className="w-full h-full object-cover opacity-50">
-                    <source src="/videos/presentation.mp4" type="video/mp4" />
-                </video> */}
+                {images.map((image, index) => (
+                    <img
+                        key={image}
+                        src={image}
+                        className={`absolute inset-0 w-full h-full object-cover transition-opacity duration-1000 ease-in-out ${index === currentImageIndex ? 'opacity-60' : 'opacity-0'
+                            }`}
+                        alt={`APBE Community moment ${index + 1}`}
+                    />
+                ))}
             </div>
 
             {/* Content */}
@@ -26,16 +48,17 @@ export default function Hero() {
                             <div key={i} className="w-6 h-6 rounded-full border-2 border-primary bg-gray-300" />
                         ))}
                     </div>
-                    <span className="pl-2">Rejoins plus de 500 membres actifs</span>
-                    <span className="text-secondary">★★★★★</span>
+                    <span className="pl-2">Rejoignez notre communauté membres</span>
+
                 </div>
 
-                <h1 className="text-5xl md:text-7xl lg:text-8xl font-black text-white leading-tight">
-                    Connectez, apprenez et <span className="text-secondary italic">partagez</span> vos projets professionnels
+                <h1 className="text-4xl md:text-6xl lg:text-7xl font-black text-white leading-tight">
+                    Connectez,apprenez et <span className="text-secondary italic">partagez</span> vos projets professionnels
                 </h1>
 
                 <p className="text-xl text-gray-300 max-w-2xl mx-auto leading-relaxed">
-                    Découvrez les prochains événements et lisez nos articles exclusifs sur l'innovation et le management. Rejoignez une communauté de professionnels visionnaires.
+                    Découvrez les prochains événements et lisez nos articles sur les projets professionnels.
+                    Rejoignez une communauté de réseautage et de partage.
                 </p>
 
                 <div className="flex flex-col sm:flex-row items-center justify-center gap-6 pt-4">
@@ -55,17 +78,7 @@ export default function Hero() {
                 </div>
             </div>
 
-            {/* Bottom Logos / Partners bar */}
-            <div className="absolute bottom-10 left-0 right-0 z-20 overflow-hidden opacity-40">
-                <div className="max-w-7xl mx-auto px-8 flex justify-between items-center grayscale invert gap-8 overflow-x-auto whitespace-nowrap scrollbar-hide py-4">
-                    <span className="text-2xl font-bold tracking-widest">UNESCO</span>
-                    <span className="text-2xl font-bold tracking-widest">OMS</span>
-                    <span className="text-2xl font-bold tracking-widest">UNICEF</span>
-                    <span className="text-2xl font-bold tracking-widest">MINSEP</span>
-                    <span className="text-2xl font-bold tracking-widest">REDOX</span>
-                    <span className="text-2xl font-bold tracking-widest">GLOBAL FUND</span>
-                </div>
-            </div>
+
         </section>
     );
 }
