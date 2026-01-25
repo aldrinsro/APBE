@@ -1,5 +1,6 @@
 import { Link } from '@inertiajs/react';
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
+import { motion, useScroll, useTransform } from 'framer-motion';
 
 export default function Hero() {
     const images = [
@@ -14,19 +15,33 @@ export default function Hero() {
     ];
 
     const [currentImageIndex, setCurrentImageIndex] = useState(0);
+    const containerRef = useRef<HTMLElement>(null);
+    const { scrollYProgress } = useScroll({
+        target: containerRef,
+        offset: ["start start", "end start"]
+    });
+
+    const y = useTransform(scrollYProgress, [0, 1], ["0%", "30%"]);
+    const opacity = useTransform(scrollYProgress, [0, 1], [1, 0.3]);
+    const scale = useTransform(scrollYProgress, [0, 1], [1, 1.1]);
 
     useEffect(() => {
         const interval = setInterval(() => {
             setCurrentImageIndex((prevIndex) => (prevIndex + 1) % images.length);
-        }, 5000); // Change every 5 seconds
-
+        }, 5000);
         return () => clearInterval(interval);
-    }, []);
+    }, [images.length]);
 
     return (
-        <section className="relative h-[90vh] min-h-[600px] md:min-h-[775px] flex items-center justify-center overflow-hidden bg-primary rounded-[2rem] md:rounded-[3rem] mx-2 md:mx-4 mt-4 shadow-2xl pb-12 md:pb-20">
-            {/* Carousel Background with Overlay */}
-            <div className="absolute inset-0 z-0">
+        <section
+            ref={containerRef}
+            className="relative h-[90vh] min-h-[600px] md:min-h-[775px] flex items-center justify-center overflow-hidden bg-primary rounded-[2rem] md:rounded-[3rem] mx-2 md:mx-4 mt-4 shadow-2xl pb-12 md:pb-20"
+        >
+            {/* Parallax Background */}
+            <motion.div
+                style={{ y, scale, opacity }}
+                className="absolute inset-0 z-0"
+            >
                 <div className="absolute inset-0 bg-gradient-to-b from-primary/80 via-primary/60 to-primary z-10" />
 
                 {images.map((image, index) => (
@@ -38,22 +53,31 @@ export default function Hero() {
                         alt={`APBE Community moment ${index + 1}`}
                     />
                 ))}
-            </div>
+            </motion.div>
 
-            {/* Content */}
-            <div className="relative z-20 text-center px-4 max-w-5xl mx-auto space-y-10">
-                <div className="inline-flex items-center space-x-2 bg-white/10 backdrop-blur-md px-4 py-2 rounded-full border border-white/20 text-white text-sm font-medium">
+            {/* Content with Animation */}
+            <motion.div
+                initial={{ opacity: 0, y: 30 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 1, ease: "easeOut" }}
+                className="relative z-20 text-center px-4 max-w-5xl mx-auto space-y-10"
+            >
+                <motion.div
+                    initial={{ opacity: 0, scale: 0.9 }}
+                    animate={{ opacity: 1, scale: 1 }}
+                    transition={{ delay: 0.2 }}
+                    className="inline-flex items-center space-x-2 bg-white/10 backdrop-blur-md px-4 py-2 rounded-full border border-white/20 text-white text-sm font-medium"
+                >
                     <div className="flex -space-x-2">
                         {[1, 2, 3].map(i => (
                             <div key={i} className="w-6 h-6 rounded-full border-2 border-primary bg-gray-300" />
                         ))}
                     </div>
                     <span className="pl-2">Rejoignez notre communauté membres</span>
-
-                </div>
+                </motion.div>
 
                 <h1 className="text-4xl md:text-6xl lg:text-7xl font-black text-white leading-tight">
-                    Connectez,apprenez et <span className="text-secondary italic">partagez</span> vos projets professionnels
+                    Connectez, apprenez et <span className="text-secondary italic">partagez</span> vos projets professionnels
                 </h1>
 
                 <p className="text-xl text-gray-300 max-w-2xl mx-auto leading-relaxed">
@@ -76,9 +100,7 @@ export default function Hero() {
                         <span className="ml-2 inline-block">→</span>
                     </Link>
                 </div>
-            </div>
-
-
+            </motion.div>
         </section>
     );
 }

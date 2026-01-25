@@ -1,10 +1,11 @@
-import AppLayout from '../Layouts/AppLayout';
-import Hero from '../Components/Home/Hero';
-import Features from '../Components/Home/Features';
-import UpcomingEvents from '../Components/Home/UpcomingEvents';
-import RecentArticles from '../Components/Home/RecentArticles';
-import TestimonialsPartners from '../Components/Home/TestimonialsPartners';
-
+import AppLayout from '@/Layouts/AppLayout';
+import Hero from '@/Components/Home/Hero';
+import Features from '@/Components/Home/Features';
+import UpcomingEvents from '@/Components/Home/UpcomingEvents';
+import RecentArticles from '@/Components/Home/RecentArticles';
+import Team from '@/Components/Home/Team';
+import Partners from '@/Components/Home/Partners';
+import ScrollReveal from '@/Components/Common/ScrollReveal';
 
 interface Article {
     id: number;
@@ -31,16 +32,32 @@ export default function Welcome({ recentArticles = [] }: Props) {
             <Hero />
 
             {/* Upcoming Events Section */}
-            <UpcomingEvents />
+            <ScrollReveal direction="up" delay={0.2}>
+                <UpcomingEvents />
+            </ScrollReveal>
 
             {/* Recent Articles Section */}
-            <RecentArticles articles={recentArticles} />
+            <ScrollReveal direction="up" delay={0.3}>
+                <RecentArticles articles={recentArticles} />
+            </ScrollReveal>
 
             {/* About & Values Section */}
-            <Features />
+            <ScrollReveal direction="up" delay={0.4}>
+                <Features />
+            </ScrollReveal>
 
-            {/* Testimonials & Partners Section */}
-            <TestimonialsPartners />
+            {/* Team Section */}
+            <ScrollReveal direction="up" delay={0.5}>
+                <Team />
+            </ScrollReveal>
+
+            {/* Partners Section */}
+            <ScrollReveal direction="up" delay={0.6}>
+                <Partners />
+            </ScrollReveal>
         </AppLayout>
     );
 }
+
+
+
